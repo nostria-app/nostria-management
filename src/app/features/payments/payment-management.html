@@ -270,7 +270,11 @@
           <div class="detail-row">
             <label>Status:</label>
             <span class="status-badge" [style.color]="getStatusColor(payment.status)">
-              {{ getStatusIcon(payment.status) }} {{ payment.status | titlecase }}
+              @if (payment.isSandbox) {
+                Test subscription
+              } @else {
+                {{ getStatusIcon(payment.status) }} {{ payment.status | titlecase }}
+              }
             </span>
           </div>
           
@@ -385,7 +389,7 @@
                   <code class="payment-id">{{ payment.id }}</code>
                 </div>
                 <span class="status-badge" [class]="getPaymentStatusClass(payment.status)">
-                  {{ payment.status }}
+                  {{ payment.isSandbox ? 'Test subscription' : payment.status }}
                 </span>
               </div>
 
@@ -558,7 +562,11 @@
               </div>
               <div class="payment-status">
                 <span class="status-badge" [style.color]="getStatusColor(payment.status)">
-                  {{ getStatusIcon(payment.status) }} {{ payment.status | titlecase }}
+                  @if (payment.isSandbox) {
+                    Test subscription
+                  } @else {
+                    {{ getStatusIcon(payment.status) }} {{ payment.status | titlecase }}
+                  }
                 </span>
               </div>
             </div>

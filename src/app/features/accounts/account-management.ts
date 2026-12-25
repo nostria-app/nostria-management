@@ -16,6 +16,7 @@ type AccountListResponse = {
   expires?: number;
   tier: Account['tier'];
   subscription?: {
+    isSandbox?: boolean;
     entitlements?: Account['entitlements'];
   };
   xConnection?: Account['xConnection'];
@@ -97,8 +98,7 @@ export class AccountManagement implements OnInit {
 
   private checkNostrExtension() {
     this.isNostrExtensionAvailable = this.nostrExtensionService.isExtensionAvailable();
-    // Set connected status based on extension availability for now
-    this.isNostrConnected.set(false);
+    this.isNostrConnected.set(this.nostrExtensionService.getAuthState().isAuthenticated);
   }
 
   async loadMockAccounts() {
@@ -325,6 +325,7 @@ export class AccountManagement implements OnInit {
           lastLoginDate: accountList.lastLoginDate,
           expires: accountList.expires,
           tier: accountList.tier,
+          isSandbox: accountList.subscription?.isSandbox,
           entitlements: accountList.subscription?.entitlements || {
             notificationsPerDay: this.getNotificationsPerDayForTier(accountList.tier),
             features: this.getFeaturesForTier(accountList.tier)
@@ -352,9 +353,7 @@ export class AccountManagement implements OnInit {
   }
 
   getAccountStatusClass(account: Account): string {
-    const now = Math.floor(Date.now() / 1000);
-    
-    if (account.expires && account.expires < now) {
+    if (this.isAccountExpired(account.expires)) {
       return 'expired';
     }
     
@@ -411,7 +410,7 @@ export class AccountManagement implements OnInit {
   isAccountExpired(expires?: number): boolean {
     if (!expires) return false;
     // API returns timestamps in milliseconds, so compare directly
-    return expires < Date.now();
+    return expires <= Date.now();
   }
 
   getTimeUntilExpiration(expires: number): string {

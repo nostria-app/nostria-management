@@ -96,7 +96,7 @@ export class PaymentManagement implements OnInit {
   }
 
   checkNostrConnection() {
-    this.isNostrConnected.set(this.apiService.isNip98AuthAvailable());
+    this.isNostrConnected.set(this.apiService.getNostrAuthState().isAuthenticated);
   }
 
   async loadTiers() {
@@ -427,6 +427,6 @@ export class PaymentManagement implements OnInit {
   }
 
   private isExpiredUnpaidInvoice(payment: Payment): boolean {
-    return !payment.isPaid && (payment.status === 'expired' || this.utils.isExpired(payment.expires));
+    return !payment.isSandbox && !payment.isPaid && (payment.status === 'expired' || this.utils.isExpired(payment.expires));
   }
 }

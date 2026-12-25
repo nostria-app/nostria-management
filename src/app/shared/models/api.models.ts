@@ -45,6 +45,7 @@ export interface PublicAccount {
 }
 
 export interface Account {
+  isSandbox?: boolean;
   pubkey: string;
   username?: string;
   signupDate: number;
@@ -213,6 +214,7 @@ export interface CreatePaymentRequest {
 }
 
 export interface Payment {
+  isSandbox?: boolean;
   id: string;
   type: string;
   paymentType: 'ln' | 'app-store' | 'play-store' | string;
@@ -226,7 +228,7 @@ export interface Payment {
   isPaid: boolean;
   paid?: number;
   expires: number;
-  status: 'pending' | 'expired' | 'paid' | 'cancelled';
+  status: 'pending' | 'expired' | 'paid' | 'cancelled' | 'sandbox';
   created: number;
   modified: number;
   /** App Store / Play Store fields (when paymentType is app-store or play-store) */

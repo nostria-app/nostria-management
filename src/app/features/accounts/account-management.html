@@ -121,6 +121,9 @@
           <p><strong>Username:</strong> {{ currentAccount()?.username }}</p>
         }
         <p><strong>Tier:</strong> {{ getTierDisplayName(currentAccount()?.tier || 'free') }}</p>
+        @if (currentAccount()?.isSandbox) {
+          <span class="test-badge">Test subscription</span>
+        }
         <p><strong>Signup Date:</strong> {{ formatDate(currentAccount()?.signupDate) }}</p>
         @if (currentAccount()?.lastLoginDate) {
           <p><strong>Last Login:</strong> {{ formatDate(currentAccount()?.lastLoginDate) }}</p>
@@ -267,6 +270,9 @@
                     </button>
                   </div>
                 </div>
+                @if (account.isSandbox) {
+                  <span class="test-badge">Test subscription</span>
+                }
                 <span class="tier-badge" [class]="getAccountStatusClass(account)">
                   {{ getTierDisplayName(account.tier) }}
                 </span>
@@ -400,8 +406,8 @@
                 <button 
                   class="btn-sm btn-extend" 
                   (click)="extendSubscription(account, { weeks: 1 })"
-                  [disabled]="extendingPubkey() === account.pubkey"
-                  title="Extend subscription by 1 week (no invoice)"
+                  [disabled]="account.isSandbox || extendingPubkey() === account.pubkey"
+                  [title]="account.isSandbox ? 'Apple controls test expiry' : 'Extend subscription by 1 week (no invoice)'"
                 >
                   @if (extendingPubkey() === account.pubkey) {
                     ⏳ Extending...
@@ -412,8 +418,8 @@
                 <button 
                   class="btn-sm btn-extend" 
                   (click)="extendSubscription(account, { months: 1 })"
-                  [disabled]="extendingPubkey() === account.pubkey"
-                  title="Extend subscription by 1 month (no invoice)"
+                  [disabled]="account.isSandbox || extendingPubkey() === account.pubkey"
+                  [title]="account.isSandbox ? 'Apple controls test expiry' : 'Extend subscription by 1 month (no invoice)'"
                 >
                   @if (extendingPubkey() === account.pubkey) {
                     ⏳ Extending...
